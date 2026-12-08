@@ -31,6 +31,10 @@ export const WELCOME_SOURCE = 'wkreserve.com 5% welcome offer';
 export const CHAT_SOURCE = 'wkreserve.com website chat';
 export const SIGNUP_TAG = 'wkreserve-text-signup';
 export const SIGNUP_SOURCE = 'wkreserve.com text sign-up page';
+/** A guest who left their details on a home's Wi-Fi page (scanned in the home), plus `wifi-<slug>` for which home. */
+export const WIFI_TAG = 'wkreserve-wifi';
+export const wifiHomeTag = (slug: string) => `wifi-${slug}`;
+export const wifiSource = (homeName: string) => `wkreserve.com Wi-Fi sign-up: ${homeName}`;
 /** Added when a chat's transcript note is first written, for a Go High Level workflow (e.g. a task for the team) to start from. */
 export const TRANSCRIPT_TAG = 'chat-transcript';
 

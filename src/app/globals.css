@@ -455,6 +455,17 @@ p{margin:0}
 .signup h1{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
 .signup-intro{color:var(--muted);margin-bottom:14px}
 .signup-done{display:grid;gap:12px;justify-items:start;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+/* /wifi/<key>: a home's Wi-Fi page */
+.wifi .eyebrow{margin-bottom:4px}
+.wifi-done{justify-items:stretch}
+.wifi-details{display:grid;gap:10px;margin:0}
+.wifi-details div{display:grid;gap:4px}
+.wifi-details dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wifi-details dd{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wifi-details code{font-size:18px;font-family:inherit;font-weight:600;word-break:break-all}
+.wifi-copy{padding:6px 14px;font-size:13px}
+.wifi-steps{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:4px}
+.wifi-note{margin-top:16px;font-size:13px;color:var(--muted)}
 /* Privacy policy and other plain-text pages */
 .legal{max-width:calc(74ch + 48px);padding-top:24px;padding-bottom:64px;font-weight:400}
 .legal h1{margin-bottom:8px}

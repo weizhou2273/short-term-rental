@@ -119,7 +119,7 @@ export function signupNoticeEmail(lead: Lead, status: { saved: true } | { saved:
 }
 
 /**
- * To the host when a lead (a welcome-offer sign-up or a chat sign-in) could
+ * To the host when a lead (a welcome-offer sign-up, a chat sign-in or a Wi-Fi sign-up) could
  * not be added to Go High Level, or was added without its tags, so the lead
  * isn't lost: their details and text-message choices, what went wrong and
  * what to check. Reply goes to the guest.
@@ -128,18 +128,18 @@ export function crmProblemEmail(
   lead: Lead,
   problem: { saved: boolean; reason: string },
   consent?: SmsConsent,
-  what: 'welcome-offer sign-up' | 'website chat lead' = 'welcome-offer sign-up',
+  what: 'welcome-offer sign-up' | 'website chat lead' | 'Wi-Fi sign-up' = 'welcome-offer sign-up',
 ): Email {
   const intro = problem.saved
     ? `A ${what} on ${SITE.domain} was added to Go High Level, but without its tags, so an automation that starts from a tag won’t run for them and their text-message choices aren’t recorded there:`
     : `A ${what} on ${SITE.domain} could NOT be added to Go High Level. Please add them by hand:`;
   const notes = [
     `What went wrong: ${problem.reason}`,
-    `To fix it, check GHL_API_TOKEN and GHL_LOCATION_ID in Vercel (Settings → Environment Variables), and that the token can View and Edit Contacts.${what === 'welcome-offer sign-up' ? ' The guest was still shown their code.' : ''}`,
+    `To fix it, check GHL_API_TOKEN and GHL_LOCATION_ID in Vercel (Settings → Environment Variables), and that the token can View and Edit Contacts.${what === 'welcome-offer sign-up' ? ' The guest was still shown their code.' : what === 'Wi-Fi sign-up' ? ' The guest was still shown the Wi-Fi.' : ''}`,
   ];
   const details = detailsFor(lead, consent);
   const text = [intro, details.text, ...notes].join('\n\n');
   const html = `<p>${esc(intro)}</p>\n${details.html}\n<p>${notes.map(esc).join('</p><p>')}</p>`;
-  const kind = what === 'welcome-offer sign-up' ? 'New sign-up' : 'Website chat';
+  const kind = what === 'welcome-offer sign-up' ? 'New sign-up' : what === 'Wi-Fi sign-up' ? 'Wi-Fi sign-up' : 'Website chat';
   return { subject: `${kind}: ${lead.name} (${problem.saved ? 'tags not added in' : 'NOT added to'} Go High Level)`, text, html, replyTo: lead.email };
 }
