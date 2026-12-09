@@ -18,10 +18,16 @@ import type { Property } from '@/data/types';
 /** Letters, digits, - and _; long enough not to be guessed. */
 const KEY_PATTERN = /^[A-Za-z0-9_-]{16,64}$/;
 
-/** slug → key, from WIFI_PAGE_KEYS; listed homes only, malformed pairs ignored. */
+/**
+ * slug → key, from WIFI_PAGE_KEYS; listed homes only, malformed pairs ignored.
+ * Forgiving about how the value was pasted: pairs may be separated by commas,
+ * spaces or new lines, and stray quotes or a leading "WIFI_PAGE_KEYS=" are
+ * ignored.
+ */
 export function wifiPageKeys(): Map<string, string> {
   const keys = new Map<string, string>();
-  for (const pair of (process.env.WIFI_PAGE_KEYS ?? '').split(',')) {
+  const raw = (process.env.WIFI_PAGE_KEYS ?? '').replace(/^\s*WIFI_PAGE_KEYS\s*[=:]\s*/i, '').replace(/["'`]/g, '').replace(/\s*:\s*/g, ':');
+  for (const pair of raw.split(/[\s,;]+/)) {
     const [slug, key] = pair.split(':').map((s) => s.trim());
     if (slug && key && KEY_PATTERN.test(key) && getPropertyBySlug(slug)) keys.set(slug, key);
   }
