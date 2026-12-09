@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-const EFFECTIVE = 'November 14, 2026';
+const EFFECTIVE = 'December 8, 2026';
 const PHONE_HREF = `tel:${SITE.contactPhone.replace(/[^\d+]/g, '')}`;
 /** "+1 908-738-9378" as "(908) 738-9378". */
 const PHONE_TEXT = SITE.contactPhone.replace(/^\+1 (\d{3})-/, '($1) ');
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Offers and sign-ups:</strong> your name, email address and phone number when you claim an offer (such as 5% off a direct
-            booking) on our website or through a Facebook or Instagram form.
+            booking) on our website or through a Facebook or Instagram form, or when you sign up for the Wi-Fi at one of our homes.
           </li>
           <li>
             <strong>Chat and messages:</strong> your name, phone number, email address and anything you write to us through the website

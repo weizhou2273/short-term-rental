@@ -11,7 +11,8 @@ export type Guest = { name: string; email: string; phone: string; token: string 
  * optional text-message boxes under the phone field. /api/chat/lead emails
  * them to the host, adds the lead to Go High Level and returns the token the
  * chat sends with every message. The same form, sent to the same place, is
- * the body of /text-signup.
+ * the body of /text-signup. A home's Wi-Fi page sends it to /api/wifi
+ * instead (`endpoint`, `extra`), which answers with the Wi-Fi, not a token.
  */
 export function LeadForm({
   initial,
@@ -20,15 +21,22 @@ export function LeadForm({
   idPrefix = 'chat',
   submitLabel = 'Start chat',
   chatId,
+  endpoint = '/api/chat/lead',
+  extra,
 }: {
   initial: Guest | null;
   nameRef?: RefObject<HTMLInputElement | null>;
-  onDone: (guest: Guest) => void;
+  /** The guest's details and the endpoint's whole answer. */
+  onDone: (guest: Guest, answer: Record<string, unknown>) => void;
   /** Keeps the checkbox ids unique when this form is on a page twice. */
   idPrefix?: string;
   submitLabel?: string;
   /** The chat's id for this conversation, so its Go High Level note starts now. Not on /text-signup. */
   chatId?: () => string | undefined;
+  /** Where the form posts. The chat's endpoint must answer with a token; any other just with 200. */
+  endpoint?: string;
+  /** More fields to send, e.g. the Wi-Fi page's key. */
+  extra?: Record<string, string>;
 }) {
   const [name, setName] = useState(initial?.name ?? '');
   const [email, setEmail] = useState(initial?.email ?? '');
@@ -46,17 +54,22 @@ export function LeadForm({
     setError(null);
     setSending(true);
     try {
-      const res = await fetch('/api/chat/lead', {
+      const isChat = endpoint === '/api/chat/lead';
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...details, ...consent, page: window.location.pathname + window.location.search, chatId: chatId?.() }),
+        body: JSON.stringify(
+          isChat
+            ? { ...details, ...consent, page: window.location.pathname + window.location.search, chatId: chatId?.() }
+            : { ...details, ...consent, ...extra },
+        ),
       });
-      const body = (await res.json().catch(() => ({}))) as { token?: string; error?: string };
-      if (!res.ok || !body.token) {
+      const body = (await res.json().catch(() => ({}))) as Record<string, unknown> & { token?: string; error?: string };
+      if (!res.ok || (isChat && !body.token)) {
         setError(body.error || 'That didn’t go through. Please try again, or contact us directly.');
         return;
       }
-      onDone({ ...details, token: body.token });
+      onDone({ ...details, token: typeof body.token === 'string' ? body.token : null }, body);
     } catch {
       setError('Couldn’t reach us. Check your connection and try again.');
     } finally {

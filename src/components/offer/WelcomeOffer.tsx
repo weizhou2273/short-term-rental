@@ -208,8 +208,8 @@ export function WelcomeOffer({ percent, minNights }: { percent: number; minNight
     }
   }
 
-  // /text-signup is a plain page with one form on it; no pop-up over it.
-  if (phase === 'hidden' || pathname === '/text-signup') return null;
+  // /text-signup and the homes' Wi-Fi pages are plain pages with one form on them; no pop-up over them.
+  if (phase === 'hidden' || pathname === '/text-signup' || pathname.startsWith('/wifi/')) return null;
 
   return (
     <div className="offer-backdrop" onMouseDown={(e) => e.target === e.currentTarget && close()}>
