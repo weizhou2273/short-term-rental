@@ -35,6 +35,8 @@ export const SIGNUP_SOURCE = 'wkreserve.com text sign-up page';
 export const WIFI_TAG = 'wkreserve-wifi';
 export const wifiHomeTag = (slug: string) => `wifi-${slug}`;
 export const wifiSource = (homeName: string) => `wkreserve.com Wi-Fi sign-up: ${homeName}`;
+/** The month the guest's stay began, e.g. stay-2026-12, so stays can be filtered by when. */
+export const stayMonthTag = (checkin: string) => `stay-${checkin.slice(0, 7)}`;
 /** Added when a chat's transcript note is first written, for a Go High Level workflow (e.g. a task for the team) to start from. */
 export const TRANSCRIPT_TAG = 'chat-transcript';
 
@@ -187,6 +189,16 @@ export async function writeChatNote(
     tagError = err instanceof Error ? err.message : String(err);
   }
   return { noteId: created.note?.id ?? null, created: true, tagError };
+}
+
+/** Adds a plain note to a contact (e.g. a Wi-Fi sign-up's stay). Throws if it couldn't be written. */
+export async function addContactNote(contactId: string, body: string, config: CrmConfig): Promise<void> {
+  await post(`/contacts/${encodeURIComponent(contactId)}/notes`, { body }, config);
+}
+
+/** Adds tags to a contact; tags it already has are kept. Throws if they couldn't be added. */
+export async function addContactTags(contactId: string, tags: string[], config: CrmConfig): Promise<void> {
+  if (tags.length) await post(`/contacts/${encodeURIComponent(contactId)}/tags`, { tags }, config);
 }
 
 /** The line that ties a note to one chat, so later updates find it. */
