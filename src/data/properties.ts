@@ -738,7 +738,7 @@ const ALL_PROPERTIES: Property[] = [
       },
       {
         title: 'Good to know',
-        text: 'An elevator connects the lower level to the second floor. The laundry room has 2 washers and 2 dryers. You have the whole house, and pets are welcome — just tell us before you book.',
+        text: 'The laundry room has 2 washers and 2 dryers. You have the whole house, and pets are welcome — just tell us before you book.',
       },
     ],
     sleeping: [
@@ -761,7 +761,6 @@ const ALL_PROPERTIES: Property[] = [
       'Arcade machines',
       'Game console',
       'Fire pit',
-      'Elevator',
       'Wifi',
       'Free parking on premises',
       'Playground',
@@ -862,7 +861,6 @@ const ALL_PROPERTIES: Property[] = [
       },
       { q: 'When is the pool open?', a: 'From late May to late September, depending on the weather. It isn’t heated.' },
       { q: 'How many people fit in the hot tub and sauna?', a: 'The hot tub seats 6 and the sauna fits up to 7.' },
-      { q: 'Is there an elevator?', a: 'Yes. It runs from the lower level up to the second floor.' },
       { q: 'What’s the cancellation policy?', a: 'Full refund if you cancel within 24 hours of booking or at least 30 days before check-in. 50% refund if you cancel at least 7 days before check-in. No refund after that.' },
     ],
     hospitable: { propertyId: '1396650', uuid: 'c62be835-a698-4e96-90ec-1630519f3ced' },
